@@ -2,6 +2,7 @@
 const nextConfig = {
   images: {
     unoptimized: true,
+    qualities: [75, 80, 85, 90],
     remotePatterns: [
       {
         protocol: "https",
@@ -9,15 +10,6 @@ const nextConfig = {
       },
     ],
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
-

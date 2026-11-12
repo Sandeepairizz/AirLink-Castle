@@ -39,25 +39,35 @@ export default function Navbar() {
     setMenuOpen(false);
   }, [pathname]);
 
-  /* Scroll listener */
+  /* Scroll listener with hysteresis to eliminate jitter / glitching */
   useEffect(() => {
+    const DELTA_DOWN = 16;
+    const DELTA_UP = 12;
+
     const onScroll = () => {
       if (ticking.current) return;
       ticking.current = true;
       requestAnimationFrame(() => {
-        const y = window.scrollY;
+        const y = Math.max(0, window.scrollY);
         setScrolled(y > 40);
 
         if (!menuOpen) {
-          if (y > 240) {
-            setHidden(y > lastScrollY.current);
-          } else {
+          if (y <= 80) {
             setHidden(false);
+            lastScrollY.current = y;
+          } else {
+            const delta = y - lastScrollY.current;
+            if (delta > DELTA_DOWN && y > 240) {
+              setHidden(true);
+              lastScrollY.current = y;
+            } else if (delta < -DELTA_UP) {
+              setHidden(false);
+              lastScrollY.current = y;
+            }
           }
         }
 
-        lastScrollY.current = y;
-        ticking.current     = false;
+        ticking.current = false;
       });
     };
 
@@ -91,8 +101,8 @@ export default function Navbar() {
       <motion.header
         role="banner"
         animate={{ y: hidden ? "-100%" : "0%" }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed inset-x-0 top-0 z-50 transition-colors duration-300"
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed inset-x-0 top-0 z-50 transition-colors duration-300 will-change-transform"
         style={{ height: "var(--nav-h)" }}
       >
         {/* Solid / frosted background layer */}

@@ -31,7 +31,7 @@ export default function Location() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: EXPO_OUT }}
-              className="text-[clamp(2rem,4vw,3.5rem)] font-black uppercase text-[#3C2816] leading-[1.0] tracking-tight mb-3"
+              className="text-[clamp(1.9rem,3.4vw,3.15rem)] font-bold text-[#3C2816] leading-[1.18] tracking-[-0.025em] mb-3"
             >
               Nestled in Nedumbassery, Kochi.
             </motion.h2>
@@ -40,7 +40,7 @@ export default function Location() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.08, ease: EXPO_OUT }}
-              className="text-sm sm:text-base text-[#3C2816]/75 font-normal leading-relaxed m-0"
+              className="text-[clamp(0.9375rem,1.05vw,1.0625rem)] text-[#3C2816]/75 font-normal leading-[1.65] tracking-[-0.01em] m-0"
             >
               Direct arterial access to Central Kerala’s historic backwaters, spice trading heritage, and green sanctuaries.
             </motion.p>

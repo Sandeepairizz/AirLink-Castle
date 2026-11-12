@@ -29,7 +29,7 @@ export default function Rooms() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(2rem,4vw,3.5rem)] font-black uppercase text-[#3C2816] leading-[1.0] tracking-tight mb-3"
+              className="text-[clamp(1.9rem,3.4vw,3.15rem)] font-bold text-[#3C2816] leading-[1.18] tracking-[-0.025em] mb-3"
             >
               Rooms & Signature Suites.
             </motion.h2>
@@ -38,7 +38,7 @@ export default function Rooms() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-sm sm:text-base text-[#3C2816]/75 font-normal leading-relaxed m-0"
+              className="text-[clamp(0.9375rem,1.05vw,1.0625rem)] text-[#3C2816]/75 font-normal leading-[1.65] tracking-[-0.01em] m-0"
             >
               Fifty-four private rooms crafted for stillness, comfort, and restorative stays in Nedumbassery.
             </motion.p>
@@ -52,10 +52,10 @@ export default function Rooms() {
             className="flex flex-col items-start lg:items-end shrink-0"
           >
             <Link
-              href="/rooms"
+              href="/booking"
               className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#3C2816] no-underline transition-colors hover:text-[#4E3C2B]"
             >
-              <span>View All 54 Rooms</span>
+              <span>View All 54 Rooms & Rates</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </Link>
           </motion.div>
@@ -99,7 +99,7 @@ export default function Rooms() {
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <h3
-                      className="text-lg text-[#3C2816] font-bold uppercase tracking-tight mb-2 group-hover:text-[#4E3C2B] transition-colors"
+                      className="text-lg text-[#3C2816] font-bold tracking-tight mb-2 group-hover:text-[#4E3C2B] transition-colors"
                     >
                       {room.name}
                     </h3>
@@ -139,7 +139,7 @@ export default function Rooms() {
         {/* Bottom Banner */}
         <div className="mt-16 text-center">
           <Link
-            href="/rooms"
+            href="/booking"
             className="inline-flex items-center gap-3 rounded-lg border border-[#3C2816]/25 px-8 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#3C2816] hover:bg-[#3C2816] hover:text-white transition-all duration-300"
           >
             <span>Explore All Accommodations & Suites</span>

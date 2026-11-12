@@ -85,7 +85,7 @@ export default function Offers() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(1.9rem,3.6vw,3.2rem)] font-black uppercase text-[#3C2816] leading-[1.0] tracking-tight mb-2.5"
+              className="text-[clamp(1.9rem,3.4vw,3.15rem)] font-bold text-[#3C2816] leading-[1.18] tracking-[-0.025em] mb-2.5"
             >
               Curated Private Packages.
             </motion.h2>
@@ -94,7 +94,7 @@ export default function Offers() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-sm sm:text-base text-[#3C2816]/75 font-normal leading-relaxed m-0"
+              className="text-[clamp(0.9375rem,1.05vw,1.0625rem)] text-[#3C2816]/75 font-normal leading-[1.65] tracking-[-0.01em] m-0"
             >
               Seasonal privileges crafted for romantic getaways, wellness retreats, and culinary indulgence.
             </motion.p>
@@ -129,7 +129,7 @@ export default function Offers() {
                     </span>
 
                     <h3
-                      className={`text-lg sm:text-xl lg:text-2xl font-black uppercase tracking-tight transition-colors duration-300 ${
+                      className={`text-lg sm:text-xl lg:text-2xl font-bold tracking-tight transition-colors duration-300 ${
                         isActive ? "text-[#3C2816]" : "text-[#3C2816]"
                       }`}
                     >
@@ -147,7 +147,7 @@ export default function Offers() {
                         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden pl-7 sm:pl-9"
                       >
-                        <p className="text-xs sm:text-sm text-[#3C2816]/75 font-light leading-relaxed max-w-xl mt-2 mb-3">
+                        <p className="text-sm text-[#3C2816]/75 font-normal leading-[1.65] tracking-[-0.01em] max-w-xl mt-2 mb-3">
                           {pkg.description}
                         </p>
 

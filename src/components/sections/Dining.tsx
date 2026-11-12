@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { DINING_DATA } from "@/data/content";
 import { IMAGES } from "@/data/images";
 
+// Dining section component - Hotel Airlink Castle
 export default function Dining() {
   const [activeTab, setActiveTab] = useState(0);
   const activeOutlet = DINING_DATA[activeTab];
@@ -27,17 +28,16 @@ export default function Dining() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(1.9rem,3.6vw,3.2rem)] font-black uppercase text-[#3C2816] leading-[1.02] tracking-tight mb-2.5"
+              className="text-[clamp(1.9rem,3.4vw,3.15rem)] font-bold text-[#3C2816] leading-[1.18] tracking-[-0.025em] mb-2.5"
             >
-              <span className="block">Five Distinct</span>
-              <span className="block">Culinary Destinations.</span>
+              Five Distinct Culinary Destinations.
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-sm sm:text-base text-[#3C2816]/75 font-normal leading-relaxed m-0"
+              className="text-[clamp(0.9375rem,1.05vw,1.0625rem)] text-[#3C2816]/75 font-normal leading-[1.65] tracking-[-0.01em] m-0"
             >
               Authentic Malabar coastal delicacies, 24-hour artisan roasts, and tranquil evening cocktails.
             </motion.p>
@@ -51,7 +51,7 @@ export default function Dining() {
             className="flex flex-col items-start lg:items-end shrink-0"
           >
             <Link
-              href="/dining"
+              href="#dining"
               className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#3C2816] hover:text-[#4E3C2B] no-underline transition-colors"
             >
               <span>Explore Menus & Venues</span>
@@ -102,12 +102,12 @@ export default function Dining() {
             <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col justify-center pt-1 lg:pt-2">
               <div>
                 <h3
-                  className="text-2xl sm:text-3xl text-[#3C2816] font-black uppercase tracking-tight leading-[1.05] mb-2.5"
+                  className="text-2xl sm:text-3xl text-[#3C2816] font-bold tracking-tight leading-[1.18] mb-2.5"
                 >
                   {activeOutlet.name}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-[#3C2816]/75 font-normal leading-relaxed mb-4">
+                <p className="text-sm sm:text-base text-[#3C2816]/75 font-normal leading-[1.65] tracking-[-0.01em] mb-4">
                   {activeOutlet.description}
                 </p>
 
@@ -121,18 +121,22 @@ export default function Dining() {
 
               {/* Action Buttons with Subtle Rounded Corners */}
               <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  href="/dining"
+                <a
+                  href={`https://wa.me/919447054000?text=${encodeURIComponent(`Hello Airlink Castle, I would like to see the menu for ${activeOutlet.name}.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="rounded-lg bg-[#3C2816] text-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-[#4E3C2B] transition-colors shadow-xs"
                 >
                   View Menu
-                </Link>
-                <Link
-                  href="/contact"
+                </a>
+                <a
+                  href={`https://wa.me/919447054000?text=${encodeURIComponent(`Hello Airlink Castle, I would like to reserve a table at ${activeOutlet.name}.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="rounded-lg border border-[#3C2816]/25 text-[#3C2816] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-[#3C2816] hover:text-white transition-all"
                 >
                   Reserve Table
-                </Link>
+                </a>
               </div>
             </div>
 

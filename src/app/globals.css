@@ -81,22 +81,35 @@ body {
 
 h1 {
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
   font-style: normal;
+  text-transform: none;
 }
 
 h2 {
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
   font-style: normal;
+  text-transform: none;
 }
 
 h3, h4, h5, h6 {
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-style: normal;
+}
+
+p {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.65;
   font-style: normal;
 }
 
@@ -215,4 +228,24 @@ p, span, li, a, button, input, select, textarea {
 }
 .skip-link:focus {
   transform: translateY(0);
+}
+
+/* ─── Editorial Section Typography Standard ────────────────────────────── */
+.section-h2 {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: clamp(2rem, 3.4vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #3C2816;
+  text-transform: none;
+}
+
+.section-p {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  color: rgba(60, 40, 22, 0.75);
 }

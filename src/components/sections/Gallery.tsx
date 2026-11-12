@@ -73,10 +73,10 @@ export default function Gallery() {
         <div className="relative z-20 w-full max-w-[1680px] mx-auto px-[clamp(20px,4vw,64px)] flex items-end justify-between pt-6 sm:pt-8">
           <div>
             <h2
-              className="text-[clamp(1.8rem,3.2vw,3rem)] font-black text-[#3C2816] tracking-tight leading-none uppercase"
+              className="text-[clamp(1.9rem,3.4vw,3.15rem)] font-bold text-[#3C2816] tracking-[-0.025em] leading-[1.18]"
               style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}
             >
-              Moments of rest & craft
+              Moments of rest & craft.
             </h2>
           </div>
 

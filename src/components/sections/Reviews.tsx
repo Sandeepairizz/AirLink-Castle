@@ -87,7 +87,7 @@ export default function Reviews() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: EXPO_OUT }}
-            className="text-[clamp(2rem,4vw,3.5rem)] font-black uppercase text-[#3C2816] leading-[1.0] tracking-tight mb-3"
+            className="text-[clamp(1.9rem,3.4vw,3.15rem)] font-bold text-[#3C2816] leading-[1.18] tracking-[-0.025em] mb-3"
           >
             What our guests cherish.
           </motion.h2>
@@ -96,7 +96,7 @@ export default function Reviews() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.08, ease: EXPO_OUT }}
-            className="text-xs sm:text-sm text-[#3C2816]/70 font-normal leading-relaxed max-w-xl mx-auto m-0"
+            className="text-[clamp(0.9375rem,1.05vw,1.0625rem)] text-[#3C2816]/75 font-normal leading-[1.65] tracking-[-0.01em] max-w-xl mx-auto m-0"
             style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}
           >
             Reflections of quiet comfort, attentive hospitality, and restful stays in Nedumbassery.

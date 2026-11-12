@@ -201,10 +201,10 @@ export default function Banquets() {
                   className="group flex items-center gap-4 sm:gap-6 text-left focus-visible:outline-none cursor-pointer"
                 >
                   <span
-                    className={`text-[clamp(2.2rem,5vw,4.5rem)] font-black uppercase leading-[0.98] tracking-[-0.03em] transition-all duration-300 ${
+                    className={`text-[clamp(2.2rem,4.5vw,4.2rem)] font-bold leading-[1.14] tracking-[-0.025em] transition-all duration-300 ${
                       isActive
                         ? "text-white translate-x-2"
-                        : "text-white/30 hover:text-white/70"
+                        : "text-white/35 hover:text-white/70"
                     }`}
                   >
                     {venue.name}

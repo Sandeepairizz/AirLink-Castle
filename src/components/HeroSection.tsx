@@ -11,6 +11,7 @@ import {
   motion,
   useScroll,
   useTransform,
+  useMotionValueEvent,
   useReducedMotion,
 } from "framer-motion";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
@@ -131,6 +132,13 @@ export default function HeroSection() {
   const scrimOpacity   = useTransform(scrollYProgress, [0.45, 0.7], [0, 1]);
   const overlayOpacity = useTransform(scrollYProgress, [0.65, 0.88], [0, 1]);
   const overlayY       = useTransform(scrollYProgress, [0.65, 0.88], [35, 0]);
+
+  /* State to control interactivity safely without SSR hydration mismatch */
+  const [isOverlayInteractive, setIsOverlayInteractive] = useState(false);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    setIsOverlayInteractive(latest >= 0.72);
+  });
 
   const minCheckout = checkin ? addDays(checkin, 1) : "";
 
@@ -267,9 +275,14 @@ export default function HeroSection() {
           style={
             prefersReduced
               ? {}
-              : { opacity: overlayOpacity, y: overlayY }
+              : {
+                  opacity: overlayOpacity,
+                  y: overlayY,
+                }
           }
-          className="absolute inset-0 z-20 flex flex-col justify-end pointer-events-none pb-8 sm:pb-12 lg:pb-16"
+          className={`absolute inset-0 z-20 flex flex-col justify-end pb-8 sm:pb-12 lg:pb-16 ${
+            isOverlayInteractive ? "pointer-events-auto" : "pointer-events-none"
+          }`}
         >
           <div
             className="mx-auto w-full max-w-[1680px]"
@@ -278,17 +291,17 @@ export default function HeroSection() {
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
               
               {/* Left headline */}
-              <div className="max-w-[720px] pointer-events-auto">
+              <div className="max-w-[720px]">
                 <h1
                   style={{
                     fontFamily: "var(--font-inter), system-ui, -apple-system, sans-serif",
                   }}
-                  className="text-[clamp(2.2rem,5vw,4.8rem)] text-white font-black uppercase leading-[1.0] tracking-[-0.035em] mb-4"
+                  className="text-[clamp(2.2rem,4.5vw,4.25rem)] text-white font-bold leading-[1.14] tracking-[-0.03em] mb-4"
                 >
                   A private sanctuary, made for rest.
                 </h1>
                 <p
-                  className="text-white/80 text-[clamp(0.95rem,1.2vw,1.15rem)] font-light leading-relaxed max-w-[560px]"
+                  className="text-white/85 text-[clamp(0.95rem,1.15vw,1.125rem)] font-normal leading-[1.65] tracking-[-0.01em] max-w-[560px]"
                   style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}
                 >
                   Fifty-four guest rooms, five dining experiences, and a rooftop pool, crafted for serenity and independent luxury.
@@ -296,7 +309,7 @@ export default function HeroSection() {
               </div>
 
               {/* Right: Glass Dark Booking Card */}
-              <div className="w-full lg:w-[480px] pointer-events-auto">
+              <div className={`w-full lg:w-[480px] ${isOverlayInteractive ? "pointer-events-auto" : "pointer-events-none"}`}>
                 <div
                   className="rounded-xl p-5 sm:p-6 text-white border border-white/20 shadow-2xl"
                   style={{
@@ -333,8 +346,9 @@ export default function HeroSection() {
                             value={checkin}
                             min={minDate || undefined}
                             onChange={handleCheckinChange}
+                            disabled={!isOverlayInteractive}
                             required
-                            className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-xs text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white"
+                            className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-xs text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white disabled:opacity-50"
                           />
                         </div>
                       </div>
@@ -353,8 +367,9 @@ export default function HeroSection() {
                             value={checkout}
                             min={minCheckout}
                             onChange={(e) => setCheckout(e.target.value)}
+                            disabled={!isOverlayInteractive}
                             required
-                            className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-xs text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white"
+                            className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-xs text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white disabled:opacity-50"
                           />
                         </div>
                       </div>
@@ -372,7 +387,8 @@ export default function HeroSection() {
                           id="hero-guests"
                           value={adults}
                           onChange={(e) => setAdults(e.target.value)}
-                          className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-xs text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white [&>option]:bg-coffee [&>option]:text-white"
+                          disabled={!isOverlayInteractive}
+                          className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-xs text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white disabled:opacity-50 [&>option]:bg-coffee [&>option]:text-white"
                         >
                           <option value="1">1 Adult</option>
                           <option value="2">2 Adults</option>
@@ -392,7 +408,8 @@ export default function HeroSection() {
                           id="hero-room-type"
                           value={room}
                           onChange={(e) => setRoom(e.target.value)}
-                          className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-xs text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white [&>option]:bg-coffee [&>option]:text-white"
+                          disabled={!isOverlayInteractive}
+                          className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-xs text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white disabled:opacity-50 [&>option]:bg-coffee [&>option]:text-white"
                         >
                           <option value="any">All Suites</option>
                           <option value="deluxe">Deluxe Room</option>
@@ -404,7 +421,8 @@ export default function HeroSection() {
 
                     <button
                       type="submit"
-                      className="mt-1 flex w-full items-center justify-center gap-2 rounded-lg bg-white py-3 text-xs font-semibold uppercase tracking-wider text-coffee transition-all hover:bg-alabaster active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
+                      disabled={!isOverlayInteractive}
+                      className="mt-1 flex w-full items-center justify-center gap-2 rounded-lg bg-white py-3 text-xs font-semibold uppercase tracking-wider text-coffee transition-all hover:bg-alabaster active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer disabled:opacity-50"
                     >
                       <span>Check availability</span>
                       <ArrowUpRight className="h-4 w-4" />
