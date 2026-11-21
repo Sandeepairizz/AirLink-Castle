@@ -23,7 +23,7 @@ export default function CreditsPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#3C2816] text-white px-[clamp(20px,4vw,64px)] py-20 lg:py-32">
+    <main className="min-h-screen bg-coffee text-white px-[clamp(20px,4vw,64px)] py-20 lg:py-32">
       <div className="max-w-[1200px] mx-auto">
         <div className="mb-12">
           <Link
@@ -33,7 +33,7 @@ export default function CreditsPage() {
             ← Return to Home
           </Link>
           <h1
-            className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white mt-6 mb-4"
+            className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-normal text-white mt-6 mb-4"
           >
             Photography & Visual Credits
           </h1>

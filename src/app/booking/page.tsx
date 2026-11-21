@@ -71,7 +71,7 @@ function BookingContent() {
         <span className="text-[11px] font-mono uppercase tracking-[0.24em] text-coffee/60 font-semibold block mb-2">
           RESERVATIONS & PRIVATE SUITES
         </span>
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-coffee mb-3">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.01em] text-coffee mb-3">
           Book Your Stay
         </h1>
         <p className="text-sm sm:text-base text-coffee/75 font-normal leading-[1.65]">
@@ -80,11 +80,11 @@ function BookingContent() {
       </div>
 
       {submitted ? (
-        <div className="max-w-xl mx-auto rounded-2xl bg-[#F5F2EB] border border-[#3C2816]/15 p-8 text-center shadow-lg">
-          <div className="h-12 w-12 rounded-full bg-[#3C2816] text-white flex items-center justify-center mx-auto mb-4">
+        <div className="max-w-xl mx-auto rounded-2xl bg-alabaster border border-coffee/15 p-8 text-center shadow-lg">
+          <div className="h-12 w-12 rounded-full bg-coffee text-white flex items-center justify-center mx-auto mb-4">
             <Check className="h-6 w-6" />
           </div>
-          <h2 className="text-2xl font-bold tracking-[-0.025em] text-coffee mb-2">
+          <h2 className="text-3xl font-semibold tracking-normal text-coffee mb-2">
             Reservation Request Received
           </h2>
           <p className="text-sm text-coffee/75 font-normal leading-[1.65] mb-6">
@@ -113,7 +113,7 @@ function BookingContent() {
           {/* Left Column: Form (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
             <div className="rounded-2xl border border-coffee/15 bg-white p-6 sm:p-8 shadow-sm">
-              <h2 className="text-lg font-bold uppercase tracking-wider text-coffee mb-4 pb-3 border-b border-coffee/10">
+              <h2 className="text-2xl font-semibold tracking-normal text-coffee mb-4 pb-3 border-b border-coffee/10">
                 1. Dates & Occupancy
               </h2>
 
@@ -164,7 +164,7 @@ function BookingContent() {
                 </div>
               </div>
 
-              <h2 className="text-lg font-bold uppercase tracking-wider text-coffee mb-4 pb-3 border-b border-coffee/10">
+              <h2 className="text-2xl font-semibold tracking-normal text-coffee mb-4 pb-3 border-b border-coffee/10">
                 2. Select Preferred Suite
               </h2>
 
@@ -177,13 +177,13 @@ function BookingContent() {
                       onClick={() => setSelectedRoomId(room.id)}
                       className={`cursor-pointer rounded-xl p-4 border transition-all duration-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 ${
                         isSelected
-                          ? "border-[#3C2816] bg-[#3C2816]/[0.04] ring-1 ring-[#3C2816]"
+                          ? "border-coffee bg-coffee/[0.04] ring-1 ring-coffee"
                           : "border-coffee/15 hover:border-coffee/40 bg-white"
                       }`}
                     >
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <span className={`h-2.5 w-2.5 rounded-full ${isSelected ? "bg-[#3C2816]" : "bg-coffee/20"}`} />
+                          <span className={`h-2.5 w-2.5 rounded-full ${isSelected ? "bg-coffee" : "bg-coffee/20"}`} />
                           <h3 className="font-bold text-coffee text-base">{room.name}</h3>
                         </div>
                         <p className="text-xs text-coffee/70 line-clamp-1">{room.description}</p>
@@ -203,7 +203,7 @@ function BookingContent() {
                 })}
               </div>
 
-              <h2 className="text-lg font-bold uppercase tracking-wider text-coffee mb-4 pb-3 border-b border-coffee/10">
+              <h2 className="text-2xl font-semibold tracking-normal text-coffee mb-4 pb-3 border-b border-coffee/10">
                 3. Guest Details
               </h2>
 
@@ -271,7 +271,7 @@ function BookingContent() {
 
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-[#3C2816] text-white py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-[#4E3C2B] transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer mt-4"
+                  className="w-full rounded-xl bg-coffee text-white py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-walnut transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer mt-4"
                 >
                   <span>Request Booking Reservation</span>
                   <ArrowRight className="h-4 w-4" />
@@ -282,7 +282,7 @@ function BookingContent() {
 
           {/* Right Column: Booking Summary & Direct Concierge (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl border border-coffee/15 bg-[#F5F2EB] p-6 shadow-sm sticky top-28">
+            <div className="rounded-2xl border border-coffee/15 bg-alabaster p-6 shadow-sm sticky top-28">
               <h3 className="text-base font-bold uppercase tracking-wider text-coffee mb-4 pb-2 border-b border-coffee/10">
                 Reservation Summary
               </h3>

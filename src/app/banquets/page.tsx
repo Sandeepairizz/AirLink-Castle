@@ -43,7 +43,7 @@ export default function BanquetsPage() {
           <span className="text-[11px] font-mono uppercase tracking-[0.24em] text-coffee/60 font-semibold block mb-2">
             CELEBRATIONS & CONFERENCES
           </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-coffee mb-3">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.01em] text-coffee mb-3">
             Banquets & Events
           </h1>
           <p className="text-sm sm:text-base text-coffee/75 font-normal leading-[1.65]">
@@ -86,10 +86,10 @@ export default function BanquetsPage() {
         <div className="max-w-2xl mx-auto rounded-2xl border border-coffee/15 bg-white p-6 sm:p-10 shadow-sm">
           {submitted ? (
             <div className="text-center py-6">
-              <div className="h-12 w-12 rounded-full bg-[#3C2816] text-white flex items-center justify-center mx-auto mb-4">
+              <div className="h-12 w-12 rounded-full bg-coffee text-white flex items-center justify-center mx-auto mb-4">
                 <Check className="h-6 w-6" />
               </div>
-              <h2 className="text-2xl font-bold tracking-[-0.025em] text-coffee mb-2">
+              <h2 className="text-3xl font-semibold tracking-normal text-coffee mb-2">
                 Inquiry Successfully Sent
               </h2>
               <p className="text-sm text-coffee/75 font-normal leading-[1.65] mb-6">
@@ -109,7 +109,7 @@ export default function BanquetsPage() {
             </div>
           ) : (
             <div>
-              <h2 className="text-xl font-black uppercase tracking-tight text-coffee mb-2">
+              <h2 className="text-2xl font-semibold tracking-normal text-coffee mb-2">
                 Request an Event Proposal (RFP)
               </h2>
               <p className="text-xs text-coffee/70 font-light mb-6">
@@ -215,7 +215,7 @@ export default function BanquetsPage() {
 
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-[#3C2816] text-white py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-[#4E3C2B] transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer mt-4"
+                  className="w-full rounded-xl bg-coffee text-white py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-walnut transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer mt-4"
                 >
                   <span>Submit Banquet Proposal Request</span>
                   <ArrowRight className="h-4 w-4" />

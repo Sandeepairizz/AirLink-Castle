@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-[#3C2816] text-white px-[clamp(20px,4vw,64px)] py-20 lg:py-32">
+    <main className="min-h-screen bg-coffee text-white px-[clamp(20px,4vw,64px)] py-20 lg:py-32">
       <div className="max-w-[840px] mx-auto">
         <Link
           href="/"
@@ -16,7 +16,7 @@ export default function TermsPage() {
           ← Return to Home
         </Link>
         <h1
-          className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white mt-6 mb-6"
+          className="text-4xl sm:text-5xl font-semibold tracking-normal text-white mt-6 mb-6"
         >
           Terms of Service & Guest Guidelines
         </h1>
@@ -24,13 +24,13 @@ export default function TermsPage() {
           <p>
             Welcome to Hotel Airlink Castle, an independent, privately owned luxury hotel in Nedumbassery, Kochi, Kerala. By using our website and reservation services, you agree to these terms.
           </p>
-          <h2 id="guidelines" className="text-xl sm:text-2xl text-white font-bold uppercase tracking-tight pt-4">
+          <h2 id="guidelines" className="text-2xl sm:text-3xl text-white font-semibold tracking-normal pt-4">
             Guest Guidelines
           </h2>
           <p>
             Standard check-in begins at 12:00 PM and check-out is at 11:00 AM. Government-issued photo identification is required for all adult guests upon arrival. Our property is a tranquil sanctuary; we request that all guests observe reasonable quiet hours in accommodation corridors after 10:00 PM.
           </p>
-          <h2 className="text-xl sm:text-2xl text-white font-bold uppercase tracking-tight pt-4">
+          <h2 className="text-2xl sm:text-3xl text-white font-semibold tracking-normal pt-4">
             Reservations & Cancellations
           </h2>
           <p>

@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { HOTEL_INFO } from "@/data/content";
 import { IMAGES } from "@/data/images";
+import SectionHeader from "@/components/SectionHeader";
 
 interface PackageItem {
   id: string;
@@ -74,37 +75,20 @@ export default function Offers() {
     <section
       id="offers"
       aria-label="Curated Private Stay Packages"
-      className="relative bg-white pt-12 pb-10 sm:pt-16 sm:pb-12 lg:pt-16 lg:pb-14 overflow-hidden"
+      className="relative bg-cream py-20 lg:py-28 overflow-hidden"
     >
       <div className="mx-auto w-full max-w-[1680px] px-[clamp(20px,4vw,64px)]">
-        {/* Section Header Row */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 sm:mb-8">
-          <div className="max-w-2xl">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(1.9rem,3.4vw,3.15rem)] font-bold text-[#3C2816] leading-[1.18] tracking-[-0.025em] mb-2.5"
-            >
-              Curated Private Packages.
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(0.9375rem,1.05vw,1.0625rem)] text-[#3C2816]/75 font-normal leading-[1.65] tracking-[-0.01em] m-0"
-            >
-              Seasonal privileges crafted for romantic getaways, wellness retreats, and culinary indulgence.
-            </motion.p>
-          </div>
-        </div>
+        <SectionHeader
+          eyebrow="Offers"
+          title={<>Curated private <em>packages</em></>}
+          subtitle="Seasonal privileges crafted for romantic getaways, wellness retreats, and culinary indulgence."
+          className="mb-8 sm:mb-10"
+        />
 
         {/* Two-Column Interactive Layout matching Reference Video */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* ── LEFT COLUMN: Interactive Accordion-Tabs List (7 cols) ── */}
-          <div className="lg:col-span-7 flex flex-col divide-y divide-[#3C2816]/10">
+          <div className="lg:col-span-7 flex flex-col divide-y divide-coffee/12">
             {PACKAGES.map((pkg, index) => {
               const isActive = activeIndex === index;
 
@@ -121,7 +105,7 @@ export default function Offers() {
                   <div className="flex items-baseline gap-3 sm:gap-4">
                     <span
                       className={`text-xs font-mono tracking-wider transition-colors duration-300 shrink-0 ${
-                        isActive ? "text-[#3C2816] font-semibold" : "text-[#3C2816]/60"
+                        isActive ? "text-gold-dark font-semibold" : "text-coffee/60"
                       }`}
                     >
                       {isActive ? "— " : "  "}
@@ -129,9 +113,7 @@ export default function Offers() {
                     </span>
 
                     <h3
-                      className={`text-lg sm:text-xl lg:text-2xl font-bold tracking-tight transition-colors duration-300 ${
-                        isActive ? "text-[#3C2816]" : "text-[#3C2816]"
-                      }`}
+                      className="font-display text-2xl sm:text-[1.75rem] lg:text-[2rem] font-semibold tracking-normal leading-tight text-coffee transition-colors duration-300"
                     >
                       {pkg.title}
                     </h3>
@@ -147,12 +129,12 @@ export default function Offers() {
                         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden pl-7 sm:pl-9"
                       >
-                        <p className="text-sm text-[#3C2816]/75 font-normal leading-[1.65] tracking-[-0.01em] max-w-xl mt-2 mb-3">
+                        <p className="text-sm text-coffee/75 font-normal leading-[1.65] tracking-[-0.01em] max-w-xl mt-2 mb-3">
                           {pkg.description}
                         </p>
 
                         <div className="flex flex-wrap items-center gap-4">
-                          <span className="text-[0.6875rem] uppercase tracking-wider text-[#3C2816]/70 font-medium">
+                          <span className="text-[0.6875rem] uppercase tracking-wider text-coffee/70 font-medium">
                             {pkg.highlights}
                           </span>
 
@@ -160,7 +142,7 @@ export default function Offers() {
                             href={HOTEL_INFO.contact.whatsappLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#3C2816] hover:text-[#4E3C2B] group"
+                            className="link-arrow group gap-1.5"
                           >
                             <span>Reserve Package</span>
                             <ArrowUpRight
@@ -179,7 +161,7 @@ export default function Offers() {
 
           {/* ── RIGHT COLUMN: Dynamic Synchronized Image Showcase (5 cols) ── */}
           <div className="lg:col-span-5 lg:sticky lg:top-20 lg:-mt-2">
-            <div className="relative aspect-[4/3.5] w-full rounded-xl overflow-hidden shadow-sm bg-[#3C2816] border border-[#3C2816]/15 max-h-[440px]">
+            <div className="relative aspect-[4/3.5] w-full rounded-xl overflow-hidden shadow-sm bg-coffee border border-coffee/15 max-h-[440px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activePackage.id}
@@ -202,7 +184,7 @@ export default function Offers() {
 
                   {/* Floating Badge on Top */}
                   <div className="absolute top-5 left-5">
-                    <span className="rounded-md px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider bg-white text-[#3C2816] shadow-xs">
+                    <span className="rounded-full px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider bg-white/95 text-coffee shadow-xs">
                       {activePackage.badge}
                     </span>
                   </div>
@@ -210,11 +192,11 @@ export default function Offers() {
                   {/* Floating Package Caption at Bottom */}
                   <div className="absolute bottom-6 inset-x-6 flex items-center justify-between text-white">
                     <div>
-                      <span className="text-[0.625rem] uppercase tracking-widest text-white/70 block font-light">
+                      <span className="text-[0.625rem] uppercase tracking-[0.2em] text-gold-light block font-medium mb-1">
                         Featured Package {activePackage.number}
                       </span>
                       <span
-                        className="text-base sm:text-lg font-bold uppercase tracking-tight block"
+                        className="font-display text-xl sm:text-2xl font-semibold tracking-normal block"
                       >
                         {activePackage.title}
                       </span>
@@ -224,7 +206,7 @@ export default function Offers() {
                       href={HOTEL_INFO.contact.whatsappLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="h-10 w-10 rounded-full bg-white text-[#3C2816] flex items-center justify-center shadow-lg hover:scale-105 transition-transform"
+                      className="h-10 w-10 rounded-full bg-white text-coffee flex items-center justify-center shadow-lg hover:scale-105 transition-transform"
                       aria-label={`Inquire about ${activePackage.title}`}
                     >
                       <ArrowUpRight size={18} />

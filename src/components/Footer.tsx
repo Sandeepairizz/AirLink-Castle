@@ -194,13 +194,14 @@ export default function Footer() {
       id="contact"
       role="contentinfo"
       aria-label="Hotel Airlink Castle Footer"
-      className="relative z-30 -mt-7 rounded-t-[28px] sm:rounded-t-[36px] bg-[#3C2816] text-white overflow-hidden pt-12 sm:pt-14 pb-8"
-      style={{
-        fontFamily: "var(--font-inter), system-ui, sans-serif",
-      }}
+      className="relative z-30 -mt-7 rounded-t-[28px] sm:rounded-t-[36px] bg-coffee text-white overflow-hidden pt-12 sm:pt-14 pb-8"
     >
       {/* Visually hidden heading for semantic level structure */}
       <h2 className="sr-only">Footer</h2>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-[clamp(20px,4vw,64px)] top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
+      />
 
       <div className="mx-auto w-full max-w-[1680px] px-[clamp(20px,4vw,64px)] flex flex-col gap-10">
         {/* ── 1. EXACT REQUIRED 4-COLUMN DATA ─────────────────────────────── */}
@@ -211,7 +212,7 @@ export default function Footer() {
           {/* Column 1: Brand Info */}
           <div className="space-y-4">
             <div>
-              <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white mb-2 leading-none">
+              <h3 className="font-display text-3xl sm:text-4xl font-semibold tracking-normal text-white mb-3 leading-none">
                 Airlink Castle
               </h3>
               <p className="text-sm text-white/80 font-light leading-relaxed max-w-xs">
@@ -220,7 +221,7 @@ export default function Footer() {
             </div>
 
             <div className="pt-2">
-              <span className="text-xs uppercase tracking-[0.18em] text-white/60 font-medium">
+              <span className="eyebrow text-gold">
                 Nedumbassery · Kochi
               </span>
             </div>
@@ -228,7 +229,7 @@ export default function Footer() {
 
           {/* Column 2: Explore */}
           <div className="space-y-3">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light/80">
               Explore
             </h4>
             <ul className="space-y-2 list-none p-0 m-0">
@@ -255,7 +256,7 @@ export default function Footer() {
 
           {/* Column 3: Reservations and Concierge */}
           <div className="space-y-3">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light/80">
               Reservations and Concierge
             </h4>
             <div className="space-y-2.5 text-sm text-white/80 font-light">
@@ -286,7 +287,7 @@ export default function Footer() {
 
           {/* Column 4: Stay in Touch */}
           <div className="space-y-3">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light/80">
               Stay in Touch
             </h4>
             <div>
@@ -328,7 +329,7 @@ export default function Footer() {
                     <span className="text-white">{newsletterMessage}</span>
                   )}
                   {newsletterStatus === "error" && (
-                    <span className="text-[#F5F2EB]">{newsletterMessage}</span>
+                    <span className="text-alabaster">{newsletterMessage}</span>
                   )}
                 </div>
 
@@ -366,10 +367,7 @@ export default function Footer() {
           className="w-full overflow-hidden select-none text-center pt-4 pb-2 border-t border-white/10"
         >
           <div
-            style={{
-              fontFamily: "var(--font-inter), system-ui, -apple-system, sans-serif",
-            }}
-            className="text-[clamp(2.5rem,11.5vw,11.5rem)] font-black uppercase text-white/[0.12] hover:text-white/[0.20] transition-colors duration-500 leading-none tracking-[-0.035em] whitespace-nowrap overflow-hidden inline-flex justify-center items-center gap-[0.2em] w-full"
+            className="font-display text-[clamp(2.25rem,9.5vw,10rem)] font-semibold uppercase text-gold/[0.18] hover:text-gold/[0.3] transition-colors duration-500 leading-none tracking-[0.02em] whitespace-nowrap overflow-hidden inline-flex justify-center items-center gap-[0.25em] w-full"
           >
             <motion.span
               initial={prefersReduced ? { opacity: 0 } : { y: "20%" }}

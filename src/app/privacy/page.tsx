@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-[#3C2816] text-white px-[clamp(20px,4vw,64px)] py-20 lg:py-32">
+    <main className="min-h-screen bg-coffee text-white px-[clamp(20px,4vw,64px)] py-20 lg:py-32">
       <div className="max-w-[840px] mx-auto">
         <Link
           href="/"
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
           ← Return to Home
         </Link>
         <h1
-          className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-white mt-6 mb-6"
+          className="text-4xl sm:text-5xl font-semibold tracking-normal text-white mt-6 mb-6"
         >
           Privacy Policy
         </h1>
@@ -24,13 +24,13 @@ export default function PrivacyPage() {
           <p>
             Hotel Airlink Castle is an independent, privately owned hotel located in Nedumbassery, Kochi, Kerala. We are committed to safeguarding the privacy and confidentiality of our guests and website visitors.
           </p>
-          <h2 className="text-xl sm:text-2xl text-white font-bold uppercase tracking-tight pt-4">
+          <h2 className="text-2xl sm:text-3xl text-white font-semibold tracking-normal pt-4">
             Reservation & Inquiries Data
           </h2>
           <p>
             When booking a stay, reserving dining tables, or submitting inquiries, we collect guest names, contact telephone numbers, and email addresses solely to facilitate bookings, coordinate concierge requests, and maintain reservation records.
           </p>
-          <h2 className="text-xl sm:text-2xl text-white font-bold uppercase tracking-tight pt-4">
+          <h2 className="text-2xl sm:text-3xl text-white font-semibold tracking-normal pt-4">
             Newsletter Subscriptions
           </h2>
           <p>

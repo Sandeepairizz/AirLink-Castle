@@ -169,7 +169,7 @@ export default function Banquets() {
         {/* ── TOP BAR: Minimalist Navigation Header ── */}
         <div className="relative z-20 flex items-center justify-between w-full pb-4">
           <h2
-            className="text-xs uppercase tracking-[0.2em] font-semibold text-white/90"
+            className="eyebrow m-0 text-gold-light"
           >
             Banquets & Celebrations
           </h2>
@@ -201,7 +201,7 @@ export default function Banquets() {
                   className="group flex items-center gap-4 sm:gap-6 text-left focus-visible:outline-none cursor-pointer"
                 >
                   <span
-                    className={`text-[clamp(2.2rem,4.5vw,4.2rem)] font-bold leading-[1.14] tracking-[-0.025em] transition-all duration-300 ${
+                    className={`font-display text-[clamp(2.5rem,5vw,4.75rem)] font-semibold leading-[1.05] tracking-[-0.005em] transition-all duration-300 ${
                       isActive
                         ? "text-white translate-x-2"
                         : "text-white/35 hover:text-white/70"
@@ -217,7 +217,7 @@ export default function Banquets() {
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ duration: 0.3 }}
-                      className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-white text-black flex items-center justify-center shadow-xl shrink-0 group-hover:scale-110 transition-transform"
+                      className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-gold text-coffee flex items-center justify-center shadow-xl shrink-0 group-hover:scale-110 transition-transform"
                       aria-hidden="true"
                     >
                       <ArrowUpRight size={17} strokeWidth={2.2} />
@@ -286,7 +286,7 @@ export default function Banquets() {
                     <Check size={24} />
                   </div>
                   <h3
-                    className="text-xl font-bold uppercase tracking-tight text-white mb-2"
+                    className="font-display text-3xl font-semibold tracking-normal text-white mb-2"
                   >
                     Proposal Request Received
                   </h3>
@@ -298,7 +298,7 @@ export default function Banquets() {
                 <form onSubmit={handleQuoteSubmit} className="space-y-4">
                   <div>
                     <h3
-                      className="text-xl font-bold uppercase tracking-tight text-white"
+                      className="font-display text-3xl font-semibold tracking-normal text-white"
                     >
                       Inquire About {currentVenue.name}
                     </h3>
@@ -369,7 +369,7 @@ export default function Banquets() {
 
                   <button
                     type="submit"
-                    className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-white text-black py-3 text-xs font-semibold uppercase tracking-wider hover:bg-[#E8E8E8] transition-colors cursor-pointer"
+                    className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-white text-black py-3 text-xs font-semibold uppercase tracking-wider hover:bg-alabaster transition-colors cursor-pointer"
                   >
                     <Send size={14} />
                     <span>Send Inquiry</span>

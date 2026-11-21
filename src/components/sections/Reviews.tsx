@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Star, CheckCircle } from "lucide-react";
+import SectionHeader from "@/components/SectionHeader";
 
 interface GuestReview {
   id: string;
@@ -10,7 +11,6 @@ interface GuestReview {
   role: string;
   quote: string;
   rating: number;
-  avatar: string;
 }
 
 const EXPO_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -22,10 +22,7 @@ const FEATURED_REVIEW: GuestReview & { heroImage: string } = {
   quote:
     "The quiet sanctuary we needed in Nedumbassery. Outstanding Kerala seafood at Simply Fish, whisper-quiet suites, and restorative comfort.",
   rating: 5,
-  avatar:
-    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=75&auto=format",
-  heroImage:
-    "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=75&auto=format",
+  heroImage: "/img/about/02.webp",
 };
 
 const GRID_REVIEWS: GuestReview[] = [
@@ -36,8 +33,6 @@ const GRID_REVIEWS: GuestReview[] = [
     quote:
       "The bespoke wooden interiors and silent climate control made all the difference for our rest. Courteous round-the-clock service and exceptional hospitality.",
     rating: 5,
-    avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=75&auto=format",
   },
   {
     id: "rev-2",
@@ -46,8 +41,6 @@ const GRID_REVIEWS: GuestReview[] = [
     quote:
       "The rooftop swimming pool overlooking endless coconut canopies was blissful. Five specialty dining options made every meal an experience in itself.",
     rating: 5,
-    avatar:
-      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=75&auto=format",
   },
   {
     id: "rev-3",
@@ -56,8 +49,6 @@ const GRID_REVIEWS: GuestReview[] = [
     quote:
       "Hosted a private anniversary banquet in the Regent Hall. Impeccable catering, expansive parking, and an attentive coordination team.",
     rating: 5,
-    avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=75&auto=format",
   },
   {
     id: "rev-4",
@@ -66,42 +57,49 @@ const GRID_REVIEWS: GuestReview[] = [
     quote:
       "Spacious suites with genuine Kerala architectural warmth. The children loved the rooftop pool and Castle Cafe’s freshly baked morning pastries.",
     rating: 5,
-    avatar:
-      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=75&auto=format",
   },
 ];
+
+/** Initials shown in place of a portrait, e.g. "Priya & Anand Nair" -> "PA". */
+function initials(name: string): string {
+  return name
+    .replace(/^(Capt|Dr|Mr|Mrs|Ms)\.?\s+/i, "")
+    .split(/[\s&]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+function Monogram({ name, size }: { name: string; size: "sm" | "lg" }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex shrink-0 items-center justify-center rounded-full border border-gold/50 bg-gold-light/60 font-display font-semibold text-coffee ${
+        size === "lg" ? "h-12 w-12 text-xl" : "h-9 w-9 text-base"
+      }`}
+    >
+      {initials(name)}
+    </span>
+  );
+}
 
 export default function Reviews() {
   return (
     <section
       id="reviews"
       aria-label="What Our Guests Say"
-      className="relative bg-white py-20 lg:py-28 overflow-hidden"
+      className="relative bg-alabaster py-20 lg:py-28 overflow-hidden"
     >
       <div className="mx-auto w-full max-w-[1680px] px-[clamp(20px,4vw,64px)]">
         
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: EXPO_OUT }}
-            className="text-[clamp(1.9rem,3.4vw,3.15rem)] font-bold text-[#3C2816] leading-[1.18] tracking-[-0.025em] mb-3"
-          >
-            What our guests cherish.
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.08, ease: EXPO_OUT }}
-            className="text-[clamp(0.9375rem,1.05vw,1.0625rem)] text-[#3C2816]/75 font-normal leading-[1.65] tracking-[-0.01em] max-w-xl mx-auto m-0"
-            style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}
-          >
-            Reflections of quiet comfort, attentive hospitality, and restful stays in Nedumbassery.
-          </motion.p>
-        </div>
+        <SectionHeader
+          eyebrow="Guests"
+          align="center"
+          title={<>What our guests <em>cherish</em></>}
+          subtitle="Reflections of quiet comfort, attentive hospitality, and restful stays in Nedumbassery."
+          className="mb-12 lg:mb-16"
+        />
 
         {/* Featured Editorial Review Card with Subtle Radius */}
         <motion.div
@@ -109,46 +107,39 @@ export default function Reviews() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: EXPO_OUT }}
-          className="relative mb-8 lg:mb-10 overflow-hidden rounded-xl bg-[#E8E8E8]/40 border border-[#3C2816]/15 p-6 sm:p-10 lg:p-12 shadow-xs"
+          className="relative mb-8 lg:mb-10 overflow-hidden rounded-xl bg-white border border-coffee/10 p-6 sm:p-10 lg:p-12 shadow-xs"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             {/* Left: Quote & Author */}
             <div className="lg:col-span-7 flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-1.5 mb-6 text-[#3C2816]">
+                <div className="flex items-center gap-1.5 mb-6 text-coffee">
                   {[...Array(FEATURED_REVIEW.rating)].map((_, i) => (
-                    <Star key={i} size={16} fill="#3C2816" stroke="none" />
+                    <Star key={i} size={16} fill="#C5A880" stroke="none" />
                   ))}
-                  <span className="ml-2 text-xs font-semibold tracking-wider text-[#3C2816]">
+                  <span className="ml-2 text-xs font-semibold uppercase tracking-[0.16em] text-gold-dark">
                     5.0 · Verified Stay
                   </span>
                 </div>
 
                 <blockquote
-                  className="text-[clamp(1.3rem,2.2vw,1.9rem)] font-bold text-[#3C2816] leading-[1.25] tracking-tight mb-8"
+                  className="font-display text-[clamp(1.75rem,2.8vw,2.6rem)] font-medium italic text-coffee leading-[1.15] tracking-normal mb-8"
                 >
                   &ldquo;{FEATURED_REVIEW.quote}&rdquo;
                 </blockquote>
               </div>
 
-              <div className="flex items-center gap-4 pt-6 border-t border-[#3C2816]/10">
-                <div className="relative h-12 w-12 overflow-hidden rounded-full border border-[#3C2816]/20">
-                  <Image
-                    src={FEATURED_REVIEW.avatar}
-                    alt={FEATURED_REVIEW.author}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
+              <div className="flex items-center gap-4 pt-6 border-t border-coffee/10">
+                <Monogram name={FEATURED_REVIEW.author} size="lg" />
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-sm font-semibold text-[#3C2816]">
+                    <span className="text-sm font-semibold text-coffee">
                       {FEATURED_REVIEW.author}
                     </span>
-                    <CheckCircle size={13} className="text-[#3C2816]/70" />
+                    <CheckCircle size={13} className="text-gold-dark" />
                   </div>
-                  <span className="text-xs text-[#3C2816]/65 font-light">
+                  <span className="text-xs text-coffee/65 font-light">
                     {FEATURED_REVIEW.role}
                   </span>
                 </div>
@@ -156,10 +147,10 @@ export default function Reviews() {
             </div>
 
             {/* Right: Atmosphere Image */}
-            <div className="lg:col-span-5 relative aspect-[16/11] lg:aspect-[4/3] rounded-lg overflow-hidden border border-[#3C2816]/10">
+            <div className="lg:col-span-5 relative aspect-[16/11] lg:aspect-[4/3] rounded-lg overflow-hidden border border-coffee/10">
               <Image
                 src={FEATURED_REVIEW.heroImage}
-                alt="Restful ambiance at Hotel Airlink Castle"
+                alt="Rooftop swimming pool and sundeck at Hotel Airlink Castle"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
@@ -178,36 +169,29 @@ export default function Reviews() {
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: idx * 0.08, ease: EXPO_OUT }}
               whileHover={{ y: -5, transition: { duration: 0.25 } }}
-              className="flex flex-col justify-between rounded-xl bg-white border border-[#3C2816]/12 p-6 shadow-xs hover:border-[#3C2816]/30 transition-all duration-300"
+              className="flex flex-col justify-between rounded-xl bg-white border border-coffee/10 p-6 shadow-xs hover:border-gold/60 hover:shadow-[0_24px_48px_-28px_rgba(60,40,22,0.45)] transition-[border-color,box-shadow] duration-300"
             >
               <div>
-                <div className="flex items-center gap-1 text-[#3C2816] mb-4">
+                <div className="flex items-center gap-1 text-coffee mb-4">
                   {[...Array(review.rating)].map((_, i) => (
-                    <Star key={i} size={13} fill="#3C2816" stroke="none" />
+                    <Star key={i} size={13} fill="#C5A880" stroke="none" />
                   ))}
                 </div>
 
                 <p
-                  className="text-sm sm:text-base text-[#3C2816]/90 font-medium leading-relaxed mb-6"
+                  className="text-sm sm:text-[0.9375rem] text-coffee/85 font-normal leading-relaxed mb-6"
                 >
                   &ldquo;{review.quote}&rdquo;
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 pt-4 border-t border-[#3C2816]/8">
-                <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[#3C2816]/15">
-                  <Image
-                    src={review.avatar}
-                    alt={review.author}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
+              <div className="flex items-center gap-3 pt-4 border-t border-coffee/8">
+                <Monogram name={review.author} size="sm" />
                 <div>
-                  <h3 className="text-xs font-semibold text-[#3C2816] leading-none mb-1">
+                  <h3 className="text-xs font-semibold text-coffee leading-none mb-1">
                     {review.author}
                   </h3>
-                  <span className="text-[11px] text-[#3C2816]/60 font-light block leading-none">
+                  <span className="text-[11px] text-coffee/60 font-light block leading-none">
                     {review.role}
                   </span>
                 </div>

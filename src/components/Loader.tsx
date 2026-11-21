@@ -86,9 +86,9 @@ export default function Loader({ onComplete }: { onComplete?: () => void }) {
           </motion.div>
 
           {/* Small 0 to 100 Counter on Bottom Right */}
-          <div className="fixed bottom-6 right-6 sm:bottom-10 sm:right-12 flex items-baseline gap-1 select-none font-mono text-xs sm:text-sm tracking-widest text-[#3C2816] tabular-nums font-medium">
+          <div className="fixed bottom-6 right-6 sm:bottom-10 sm:right-12 flex items-baseline gap-1 select-none font-mono text-xs sm:text-sm tracking-widest text-coffee tabular-nums font-medium">
             <span>{progress}</span>
-            <span className="text-[10px] text-[#3C2816]/50">%</span>
+            <span className="text-[10px] text-coffee/50">%</span>
           </div>
         </motion.div>
       )}

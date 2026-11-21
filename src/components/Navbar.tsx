@@ -143,7 +143,6 @@ export default function Navbar() {
                     aria-current={isCurrent ? "page" : undefined}
                     className="group relative flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coffee focus-visible:ring-offset-2"
                     style={{
-                      fontFamily:    "var(--font-inter), system-ui, sans-serif",
                       fontSize:      "13px",
                       fontWeight:    500,
                       textTransform: "uppercase",
@@ -157,7 +156,7 @@ export default function Navbar() {
                       {item.label}
                     </span>
                     <span
-                      className="mt-0.5 block h-px origin-left bg-coffee"
+                      className="mt-0.5 block h-px origin-left bg-gold"
                       style={{
                         transform:  isCurrent ? "scaleX(1)" : "scaleX(0)",
                         transition: "transform 0.2s ease",
@@ -218,10 +217,7 @@ export default function Navbar() {
             {/* Desktop: Book a stay button */}
             <Link
               href="/booking"
-              className="hidden rounded-lg px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 lg:block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coffee focus-visible:ring-offset-2 bg-coffee text-white hover:bg-walnut"
-              style={{
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
-              }}
+              className="btn-primary hidden px-6 py-2.5 tracking-[0.16em] lg:inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coffee focus-visible:ring-offset-2"
             >
               Book a stay
             </Link>
@@ -229,10 +225,7 @@ export default function Navbar() {
             {/* Mobile: small book button on the RIGHT */}
             <Link
               href="/booking"
-              className="rounded-lg px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition-all duration-200 lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coffee focus-visible:ring-offset-2 bg-coffee text-white hover:bg-walnut"
-              style={{
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
-              }}
+              className="btn-primary px-4 py-2 text-[11px] tracking-[0.16em] lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coffee focus-visible:ring-offset-2"
             >
               Book
             </Link>
@@ -307,13 +300,11 @@ function MobileMenu({
                 href={item.href}
                 onClick={onClose}
                 aria-current={isCurrent ? "page" : undefined}
-                className="block py-2 no-underline"
+                className="font-display block py-2 no-underline"
                 style={{
-                  fontFamily:    "var(--font-inter), system-ui, sans-serif",
-                  fontSize:      "clamp(2rem, 9vw, 3rem)",
-                  fontWeight:    800,
-                  textTransform: "uppercase",
-                  letterSpacing: "-0.03em",
+                  fontSize:      "clamp(2.5rem, 11vw, 3.75rem)",
+                  fontWeight:    600,
+                  letterSpacing: "0",
                   color:         "#FFFFFF",
                   lineHeight:    1.05,
                 }}
@@ -329,7 +320,6 @@ function MobileMenu({
       <div
         className="px-8 pb-12"
         style={{
-          fontFamily: "var(--font-inter), system-ui, sans-serif",
           fontSize:   "0.875rem",
           color:      "rgba(255,255,255,0.7)",
         }}

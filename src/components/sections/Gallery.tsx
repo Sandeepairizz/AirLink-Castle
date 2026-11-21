@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { IMAGES } from "@/data/images";
+import SectionHeader from "@/components/SectionHeader";
 
 const EXPO_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -57,7 +58,7 @@ export default function Gallery() {
       ref={containerRef}
       id="gallery"
       aria-label="Hotel Airlink Castle Photography Gallery"
-      className={`relative bg-white text-coffee ${
+      className={`relative bg-sand text-coffee ${
         prefersReduced ? "py-20 lg:py-28" : "h-[300vh]"
       }`}
     >
@@ -70,20 +71,18 @@ export default function Gallery() {
         }
       >
         {/* Header Bar */}
-        <div className="relative z-20 w-full max-w-[1680px] mx-auto px-[clamp(20px,4vw,64px)] flex items-end justify-between pt-6 sm:pt-8">
-          <div>
-            <h2
-              className="text-[clamp(1.9rem,3.4vw,3.15rem)] font-bold text-[#3C2816] tracking-[-0.025em] leading-[1.18]"
-              style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}
-            >
-              Moments of rest & craft.
-            </h2>
-          </div>
-
-          <div className="hidden sm:flex items-center gap-2 text-xs uppercase tracking-widest text-[#3C2816]/60 font-medium">
-            <span>Scroll horizontally</span>
-            <span>→</span>
-          </div>
+        <div className="relative z-20 w-full max-w-[1680px] mx-auto px-[clamp(20px,4vw,64px)] pt-6 sm:pt-8">
+          <SectionHeader
+            eyebrow="Moments"
+            title={<>Moments of rest &amp; <em>craft</em></>}
+            className="mb-0"
+            action={
+              <span className="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-coffee/60 font-medium">
+                {prefersReduced ? "Tap an image to enlarge" : "Keep scrolling"}
+                <span aria-hidden="true">→</span>
+              </span>
+            }
+          />
         </div>
 
         {/* ── Horizontal Scrolling Filmstrip Track ── */}
@@ -99,7 +98,7 @@ export default function Gallery() {
                 <div
                   key={img.id || index}
                   onClick={() => setLightboxIndex(index)}
-                  className={`group relative ${cfg.width} ${cfg.aspect} ${cfg.yOffset} shrink-0 overflow-hidden bg-[#E8E8E8] cursor-pointer rounded-xl border border-[#3C2816]/10 shadow-xs hover:border-[#3C2816]/30 transition-all duration-300`}
+                  className={`group relative ${cfg.width} ${cfg.aspect} ${cfg.yOffset} shrink-0 overflow-hidden bg-alabaster cursor-pointer rounded-xl border border-coffee/10 shadow-xs hover:border-coffee/30 transition-all duration-300`}
                 >
                   {/* Clean image - zero text until hovered */}
                   <Image
@@ -111,11 +110,11 @@ export default function Gallery() {
                   />
 
                   {/* Hover Overlay: Revealed ONLY on hover */}
-                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 sm:p-6 text-white pointer-events-none">
-                    <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70 mb-1">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 sm:p-6 text-white pointer-events-none">
+                    <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light mb-1">
                       {img.category}
                     </span>
-                    <p className="text-base sm:text-lg font-medium text-white leading-snug">
+                    <p className="font-display text-xl sm:text-2xl font-semibold text-white leading-tight">
                       {img.title}
                     </p>
                     <div className="mt-3 flex items-center gap-1.5 text-xs text-white/90">
@@ -129,11 +128,19 @@ export default function Gallery() {
           </motion.div>
         </div>
 
-        {/* Bottom subtle progress / status row */}
-        <div className="relative z-20 w-full max-w-[1680px] mx-auto px-[clamp(20px,4vw,64px)] flex items-center justify-between pb-4 sm:pb-6 text-xs text-[#3C2816]/60">
-          <span className="font-mono">01 — {String(galleryItems.length).padStart(2, "0")} ARCHIVE</span>
-          <span className="uppercase tracking-widest text-[11px]">Hover image to inspect</span>
-        </div>
+        {/* Bottom progress row: gold bar tracks the horizontal filmstrip */}
+        {!prefersReduced && (
+          <div className="relative z-20 w-full max-w-[1680px] mx-auto px-[clamp(20px,4vw,64px)] flex items-center gap-6 pb-4 sm:pb-6 text-xs text-coffee/60">
+            <span className="font-mono tabular-nums">{String(galleryItems.length).padStart(2, "0")} photographs</span>
+            <div className="relative h-px flex-1 overflow-hidden bg-coffee/15">
+              <motion.div
+                style={{ scaleX: scrollYProgress }}
+                className="absolute inset-0 origin-left bg-gold-dark"
+              />
+            </div>
+            <span className="hidden md:inline uppercase tracking-[0.2em] text-[11px]">Click to enlarge</span>
+          </div>
+        )}
       </div>
 
       {/* Lightbox Modal */}
@@ -150,7 +157,7 @@ export default function Gallery() {
             <button
               type="button"
               onClick={() => setLightboxIndex(null)}
-              className="absolute top-6 right-6 p-2.5 rounded-none bg-white/10 text-white hover:bg-white/20 transition-colors z-10 cursor-pointer"
+              className="absolute top-6 right-6 p-2.5 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-10 cursor-pointer"
               aria-label="Close modal"
             >
               <X size={20} />
@@ -162,7 +169,7 @@ export default function Gallery() {
                 e.stopPropagation();
                 handlePrev();
               }}
-              className="absolute left-4 sm:left-6 p-3 rounded-none bg-white/10 text-white hover:bg-white/20 transition-colors z-10 cursor-pointer"
+              className="absolute left-4 sm:left-6 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-10 cursor-pointer"
               aria-label="Previous image"
             >
               <ChevronLeft size={24} />
@@ -174,7 +181,7 @@ export default function Gallery() {
                 e.stopPropagation();
                 handleNext();
               }}
-              className="absolute right-4 sm:right-6 p-3 rounded-none bg-white/10 text-white hover:bg-white/20 transition-colors z-10 cursor-pointer"
+              className="absolute right-4 sm:right-6 p-3 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-10 cursor-pointer"
               aria-label="Next image"
             >
               <ChevronRight size={24} />
@@ -188,7 +195,7 @@ export default function Gallery() {
               className="relative max-w-5xl max-h-[85vh] w-full h-full flex flex-col items-center justify-center"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="relative w-full h-[75vh] overflow-hidden rounded-none">
+              <div className="relative w-full h-[75vh] overflow-hidden rounded-xl">
                 <Image
                   src={galleryItems[lightboxIndex].src}
                   alt={galleryItems[lightboxIndex].alt}

@@ -172,11 +172,9 @@ export default function About() {
           {/* Left: Statement & Text with Reference Color Sweep Reveal */}
           <div className="flex flex-col justify-center lg:col-span-5">
             {/* Reference Editorial Statement with Color Sweep Reveal */}
+            <span className="eyebrow mb-4 lg:mb-6">The Castle</span>
             <h2
-              style={{
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
-              }}
-              className="m-0 text-left text-[clamp(1.375rem,5vw,2rem)] font-bold tracking-[-0.025em] leading-[1.22] text-[#3C2816] lg:text-[clamp(1.75rem,2.8vw,2.75rem)]"
+              className="m-0 text-left text-[clamp(1.5rem,5.6vw,2.1rem)] font-semibold tracking-[-0.005em] leading-[1.18] text-coffee lg:text-[clamp(2rem,3.1vw,3.1rem)] lg:leading-[1.12]"
             >
               <span className="sr-only">{STATEMENT}</span>
               <span aria-hidden="true" className="inline">
@@ -215,16 +213,10 @@ export default function About() {
             >
               <Link
                 href="#rooms"
-                style={{
-                  fontFamily: "var(--font-inter), system-ui, sans-serif",
-                }}
-                className="group relative inline-flex items-center gap-2.5 text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-coffee no-underline transition-colors hover:text-walnut focus-visible:outline-2 focus-visible:outline-coffee focus-visible:outline-offset-4"
+                className="link-arrow focus-visible:outline-2 focus-visible:outline-coffee focus-visible:outline-offset-4"
               >
                 Discover the castle
-                <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
-                <span className="absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-500 group-hover:scale-x-100" />
+                <span aria-hidden="true" className="arrow">→</span>
               </Link>
             </motion.div>
           </div>

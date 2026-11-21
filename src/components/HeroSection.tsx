@@ -122,6 +122,7 @@ export default function HeroSection() {
   const airlinkYMobile = useTransform(scrollYProgress, [0, 0.45], ["0%", "-30vh"]);
   const castleYMobile  = useTransform(scrollYProgress, [0, 0.45], ["0%", "30vh"]);
   const textOpacity    = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
+  const scrollCueOpacity = useTransform(scrollYProgress, [0, 0.06], [1, 0]);
 
   /* Video card smooth expansion with subtle border radius (14px -> 0px) */
   const cardWidth   = useTransform(scrollYProgress, [0, 0.65], ["28%", "100%"]);
@@ -159,12 +160,11 @@ export default function HeroSection() {
             {/* Left Display Word: Airlink */}
             <motion.span
               style={{
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
-                fontWeight: 900,
-                letterSpacing: "-0.04em",
+                fontWeight: 600,
+                letterSpacing: "0.02em",
                 ...(prefersReduced ? {} : { x: airlinkX, opacity: textOpacity }),
               }}
-              className="select-none text-coffee uppercase whitespace-nowrap text-[clamp(2.5rem,7.8vw,10.2rem)] leading-none text-right flex-1"
+              className="font-display select-none text-coffee uppercase whitespace-nowrap text-[clamp(2.5rem,7.8vw,10.2rem)] leading-none text-right flex-1"
             >
               Airlink
             </motion.span>
@@ -175,12 +175,11 @@ export default function HeroSection() {
             {/* Right Display Word: Castle */}
             <motion.span
               style={{
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
-                fontWeight: 900,
-                letterSpacing: "-0.04em",
+                fontWeight: 600,
+                letterSpacing: "0.02em",
                 ...(prefersReduced ? {} : { x: castleX, opacity: textOpacity }),
               }}
-              className="select-none text-coffee uppercase whitespace-nowrap text-[clamp(2.5rem,7.8vw,10.2rem)] leading-none text-left flex-1"
+              className="font-display select-none text-coffee uppercase whitespace-nowrap text-[clamp(2.5rem,7.8vw,10.2rem)] leading-none text-left flex-1"
             >
               Castle
             </motion.span>
@@ -190,12 +189,11 @@ export default function HeroSection() {
           <div className="relative w-full flex md:hidden flex-col items-center justify-center gap-3">
             <motion.span
               style={{
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
-                fontWeight: 900,
-                letterSpacing: "-0.04em",
+                fontWeight: 600,
+                letterSpacing: "0.02em",
                 ...(prefersReduced ? {} : { y: airlinkYMobile, opacity: textOpacity }),
               }}
-              className="select-none text-coffee uppercase whitespace-nowrap text-[clamp(2.6rem,13vw,4.2rem)] leading-none text-center"
+              className="font-display select-none text-coffee uppercase whitespace-nowrap text-[clamp(2.6rem,13vw,4.2rem)] leading-none text-center"
             >
               Airlink
             </motion.span>
@@ -205,12 +203,11 @@ export default function HeroSection() {
 
             <motion.span
               style={{
-                fontFamily: "var(--font-inter), system-ui, sans-serif",
-                fontWeight: 900,
-                letterSpacing: "-0.04em",
+                fontWeight: 600,
+                letterSpacing: "0.02em",
                 ...(prefersReduced ? {} : { y: castleYMobile, opacity: textOpacity }),
               }}
-              className="select-none text-coffee uppercase whitespace-nowrap text-[clamp(2.6rem,13vw,4.2rem)] leading-none text-center"
+              className="font-display select-none text-coffee uppercase whitespace-nowrap text-[clamp(2.6rem,13vw,4.2rem)] leading-none text-center"
             >
               Castle
             </motion.span>
@@ -270,6 +267,26 @@ export default function HeroSection() {
           </button>
         </motion.div>
 
+        {/* ── Scroll cue (fades out as soon as the visitor starts scrolling) ── */}
+        {!prefersReduced && (
+          <motion.div
+            aria-hidden="true"
+            style={{ opacity: scrollCueOpacity }}
+            className="pointer-events-none absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 sm:bottom-8"
+          >
+            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-coffee/60">
+              Scroll
+            </span>
+            <span className="relative block h-10 w-px overflow-hidden bg-coffee/15">
+              <motion.span
+                className="absolute inset-x-0 top-0 block h-1/2 bg-gold-dark"
+                animate={{ y: ["-100%", "200%"] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: [0.65, 0, 0.35, 1] }}
+              />
+            </span>
+          </motion.div>
+        )}
+
         {/* ── Full-Bleed Cinematic Content Overlay (Reveals when card expands) ── */}
         <motion.div
           style={
@@ -292,17 +309,14 @@ export default function HeroSection() {
               
               {/* Left headline */}
               <div className="max-w-[720px]">
+                <span className="eyebrow mb-4 text-gold-light">Nedumbassery · Kochi</span>
                 <h1
-                  style={{
-                    fontFamily: "var(--font-inter), system-ui, -apple-system, sans-serif",
-                  }}
-                  className="text-[clamp(2.2rem,4.5vw,4.25rem)] text-white font-bold leading-[1.14] tracking-[-0.03em] mb-4"
+                  className="text-[clamp(2.6rem,5.2vw,5rem)] text-white font-semibold leading-[1.02] tracking-[-0.01em] mb-5"
                 >
-                  A private sanctuary, made for rest.
+                  A private <em className="text-gold-light">sanctuary</em>, made for rest.
                 </h1>
                 <p
                   className="text-white/85 text-[clamp(0.95rem,1.15vw,1.125rem)] font-normal leading-[1.65] tracking-[-0.01em] max-w-[560px]"
-                  style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}
                 >
                   Fifty-four guest rooms, five dining experiences, and a rooftop pool, crafted for serenity and independent luxury.
                 </p>
@@ -321,11 +335,10 @@ export default function HeroSection() {
                   <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
                     <span
                       className="text-xs font-semibold uppercase tracking-[0.16em] text-white/90"
-                      style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}
                     >
                       Plan your stay
                     </span>
-                    <span className="text-[11px] text-white/60">
+                    <span className="text-xs text-gold-light/80">
                       Best rate guarantee
                     </span>
                   </div>
@@ -335,7 +348,7 @@ export default function HeroSection() {
                       <div>
                         <label
                           htmlFor="hero-checkin"
-                          className="block text-[11px] uppercase tracking-wider text-white/70 mb-1"
+                          className="block text-xs uppercase tracking-wider text-white/70 mb-1.5"
                         >
                           Check-in
                         </label>
@@ -348,7 +361,7 @@ export default function HeroSection() {
                             onChange={handleCheckinChange}
                             disabled={!isOverlayInteractive}
                             required
-                            className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-xs text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white disabled:opacity-50"
+                            className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-sm text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white disabled:opacity-50"
                           />
                         </div>
                       </div>
@@ -356,7 +369,7 @@ export default function HeroSection() {
                       <div>
                         <label
                           htmlFor="hero-checkout"
-                          className="block text-[11px] uppercase tracking-wider text-white/70 mb-1"
+                          className="block text-xs uppercase tracking-wider text-white/70 mb-1.5"
                         >
                           Check-out
                         </label>
@@ -369,7 +382,7 @@ export default function HeroSection() {
                             onChange={(e) => setCheckout(e.target.value)}
                             disabled={!isOverlayInteractive}
                             required
-                            className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-xs text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white disabled:opacity-50"
+                            className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-sm text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white disabled:opacity-50"
                           />
                         </div>
                       </div>
@@ -379,7 +392,7 @@ export default function HeroSection() {
                       <div>
                         <label
                           htmlFor="hero-guests"
-                          className="block text-[11px] uppercase tracking-wider text-white/70 mb-1"
+                          className="block text-xs uppercase tracking-wider text-white/70 mb-1.5"
                         >
                           Guests
                         </label>
@@ -388,7 +401,7 @@ export default function HeroSection() {
                           value={adults}
                           onChange={(e) => setAdults(e.target.value)}
                           disabled={!isOverlayInteractive}
-                          className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-xs text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white disabled:opacity-50 [&>option]:bg-coffee [&>option]:text-white"
+                          className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-sm text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white disabled:opacity-50 [&>option]:bg-coffee [&>option]:text-white"
                         >
                           <option value="1">1 Adult</option>
                           <option value="2">2 Adults</option>
@@ -400,7 +413,7 @@ export default function HeroSection() {
                       <div>
                         <label
                           htmlFor="hero-room-type"
-                          className="block text-[11px] uppercase tracking-wider text-white/70 mb-1"
+                          className="block text-xs uppercase tracking-wider text-white/70 mb-1.5"
                         >
                           Room Type
                         </label>
@@ -409,7 +422,7 @@ export default function HeroSection() {
                           value={room}
                           onChange={(e) => setRoom(e.target.value)}
                           disabled={!isOverlayInteractive}
-                          className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-xs text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white disabled:opacity-50 [&>option]:bg-coffee [&>option]:text-white"
+                          className="w-full rounded-lg bg-white/10 px-3 py-2.5 text-sm text-white border border-white/20 focus:outline-none focus:ring-1 focus:ring-white disabled:opacity-50 [&>option]:bg-coffee [&>option]:text-white"
                         >
                           <option value="any">All Suites</option>
                           <option value="deluxe">Deluxe Room</option>
@@ -434,7 +447,7 @@ export default function HeroSection() {
                       href="https://wa.me/914842612233?text=Hello%20Airlink%20Castle%2C%20I%20would%20like%20to%20inquire%20about%20a%20reservation."
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-block text-[11px] text-white/70 hover:text-white transition-colors underline underline-offset-4"
+                      className="inline-block text-xs text-white/70 hover:text-white transition-colors underline underline-offset-4"
                     >
                       Or message us on WhatsApp
                     </a>
