@@ -8,13 +8,28 @@ import Footer from "@/components/Footer";
 import { ROOMS_DATA, HOTEL_INFO } from "@/data/content";
 import { Check, ShieldCheck, ArrowRight, MessageSquare, Phone, Calendar, Users, Bed } from "lucide-react";
 
+const DEFAULT_ROOM_ID = ROOMS_DATA[1].id;
+
+const ROOM_ALIASES: Record<string, string> = {
+  premium: "premium-suite",
+  suite: "premium-suite",
+  deluxe: "deluxe-room",
+  standard: "standard-room",
+  presidential: "presidential-suite",
+};
+
+function resolveRoomId(value: string): string | null {
+  if (ROOMS_DATA.some((r) => r.id === value)) return value;
+  return ROOM_ALIASES[value] ?? null;
+}
+
 function BookingContent() {
   const searchParams = useSearchParams();
 
   const [checkin, setCheckin] = useState("");
   const [checkout, setCheckout] = useState("");
   const [adults, setAdults] = useState("2");
-  const [selectedRoomId, setSelectedRoomId] = useState("castle-suite");
+  const [selectedRoomId, setSelectedRoomId] = useState(DEFAULT_ROOM_ID);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -37,14 +52,12 @@ function BookingContent() {
     setCheckout(qCheckout || format(tomorrow));
     if (qAdults) setAdults(qAdults);
 
-    if (qRoom) {
-      if (qRoom === "deluxe" || qRoom === "deluxe-room") setSelectedRoomId("deluxe-room");
-      else if (qRoom === "presidential" || qRoom === "presidential-suite") setSelectedRoomId("presidential-suite");
-      else setSelectedRoomId("castle-suite");
-    }
+    // Accept real room ids plus short legacy aliases; ignore "any" or unknown values.
+    const resolved = qRoom ? resolveRoomId(qRoom) : null;
+    if (resolved) setSelectedRoomId(resolved);
   }, [searchParams]);
 
-  const activeRoom = ROOMS_DATA.find((r) => r.id === selectedRoomId) || ROOMS_DATA[1];
+  const activeRoom = ROOMS_DATA.find((r) => r.id === selectedRoomId) ?? ROOMS_DATA[1];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
